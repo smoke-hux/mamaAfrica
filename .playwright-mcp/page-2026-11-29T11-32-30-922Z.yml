@@ -1,0 +1,302 @@
+- generic [active] [ref=f8e1]:
+  - link "Skip to menu" [ref=f8e2] [cursor=pointer]:
+    - /url: "#menu"
+  - generic [ref=f8e3]:
+    - text: A little closer to home.
+    - generic [ref=f8e4]: Free delivery on orders of $65 or more.
+  - banner [ref=f8e5]:
+    - link "Mama Africa Market home" [ref=f8e6] [cursor=pointer]:
+      - /url: "#top"
+      - generic [aria-hidden] [ref=f8e7]: M
+      - generic [ref=f8e8]:
+        - text: Mama Africa
+        - generic [ref=f8e9]: Market
+    - navigation "Primary navigation" [ref=f8e10]:
+      - link "The menu" [ref=f8e11] [cursor=pointer]:
+        - /url: "#menu"
+      - link "Explore the regions" [ref=f8e12] [cursor=pointer]:
+        - /url: "#regions"
+      - link "Our kitchen" [ref=f8e13] [cursor=pointer]:
+        - /url: "#story"
+    - button "Your table, 0 items" [ref=f8e14] [cursor=pointer]:
+      - generic [ref=f8e15]: Your table
+      - generic [ref=f8e16]: "0"
+  - main [ref=f8e17]:
+    - region [ref=f8e18]:
+      - generic [ref=f8e19]:
+        - paragraph [ref=f8e20]: From our kitchen, with love.
+        - heading [level=1] [ref=f8e21]:
+          - text: Africa ison
+          - emphasis [ref=f8e22]: the table.
+        - paragraph [ref=f8e23]: The recipes we grew up with. The flavours you come back for. A continent of good food, ready to share.
+        - generic [ref=f8e24]:
+          - link "Explore the menu" [ref=f8e25] [cursor=pointer]:
+            - /url: "#menu"
+          - button "Start in East Africa" [ref=f8e26] [cursor=pointer]
+        - paragraph [ref=f8e27]: 12 dishes / 11 countries / One shared table
+      - figure [ref=f8e28]:
+        - img "Illustration of tomato jollof rice on a ceramic plate" [ref=f8e29]
+        - generic [ref=f8e595]:
+          - generic [ref=f8e596]:
+            - text: A taste of Nigeria
+            - heading "Smoky Party Jollof" [level=2] [ref=f8e597]
+          - button "Add Smoky Party Jollof to your table" [ref=f8e598] [cursor=pointer]:
+            - generic [ref=f8e599]: $16.50
+            - generic [ref=f8e600]: Add to table
+    - generic "How our meals arrive" [ref=f8e601]:
+      - paragraph [ref=f8e602]: Made in small batches
+      - paragraph [ref=f8e603]: Chilled for freshness
+      - paragraph [ref=f8e604]: Heat, serve, gather
+    - region [ref=f8e605]:
+      - generic [ref=f8e606]:
+        - generic [ref=f8e607]:
+          - paragraph [ref=f8e608]: Something for every table
+          - heading "Find your next favourite." [level=2] [ref=f8e609]
+        - paragraph [ref=f8e610]: Comforting classics and a few new discoveries. Every dish comes with simple heating instructions.
+      - group "Filter dishes by region" [ref=f8e611]:
+        - button "All dishes" [pressed] [ref=f8e612] [cursor=pointer]
+        - button "West Africa" [ref=f8e613] [cursor=pointer]
+        - button "East Africa" [ref=f8e614] [cursor=pointer]
+        - button "North Africa" [ref=f8e615] [cursor=pointer]
+        - button "Central Africa" [ref=f8e616] [cursor=pointer]
+        - button "Southern Africa" [ref=f8e617] [cursor=pointer]
+      - generic [ref=f8e618]:
+        - generic [ref=f8e619]:
+          - generic [ref=f8e623]: Search dishes
+          - searchbox "Search dishes" [ref=f8e624]
+        - generic [ref=f8e625]:
+          - generic [ref=f8e626]:
+            - text: Diet
+            - combobox "Diet" [ref=f8e627]:
+              - option "All diets" [selected]
+              - option "Vegan"
+              - option "Gluten-free"
+              - option "Vegetarian"
+              - option "Halal"
+          - generic [ref=f8e628]:
+            - text: Sort by
+            - combobox "Sort by" [ref=f8e629]:
+              - option "Our selection" [selected]
+              - 'option "Price: low to high"'
+              - 'option "Price: high to low"'
+              - 'option "Name: A–Z"'
+      - status [ref=f8e631]: 12 of 12 dishes · Made for sharing
+      - generic [ref=f8e632]:
+        - article [ref=f8e633]:
+          - 'generic "Preparation time: 25 min" [ref=f8e1200]': 25 min
+          - generic [ref=f8e1201]:
+            - generic [ref=f8e1202]:
+              - generic [ref=f8e1203]: Nigeria
+              - generic [ref=f8e1204]: Vegan
+            - heading "Smoky Party Jollof" [level=3] [ref=f8e1205]
+            - paragraph [ref=f8e1206]: Fire-kissed tomato rice layered with sweet peppers, thyme, and gentle Scotch bonnet heat.
+            - generic [ref=f8e1207]:
+              - strong [ref=f8e1208]: $16.50
+              - button "Add Smoky Party Jollof to your table" [ref=f8e1209] [cursor=pointer]:
+                - generic [ref=f8e1210]: Add to table
+                - generic [aria-hidden] [ref=f8e1211]: +
+        - article [ref=f8e1212]:
+          - 'generic "Preparation time: 20 min" [ref=f8e1776]': 20 min
+          - generic [ref=f8e1777]:
+            - generic [ref=f8e1778]:
+              - generic [ref=f8e1779]: Ghana
+              - generic [ref=f8e1780]: Vegetarian
+            - heading "Accra Waakye Bowl" [level=3] [ref=f8e1781]
+            - paragraph [ref=f8e1782]: Sorghum-tinted rice and beans with shito, plantain, slaw, and a jammy egg.
+            - generic [ref=f8e1783]:
+              - strong [ref=f8e1784]: $15.00
+              - button "Add Accra Waakye Bowl to your table" [ref=f8e1785] [cursor=pointer]:
+                - generic [ref=f8e1786]: Add to table
+                - generic [aria-hidden] [ref=f8e1787]: +
+        - article [ref=f8e1788]:
+          - 'generic "Preparation time: 30 min" [ref=f8e2012]': 30 min
+          - generic [ref=f8e2013]:
+            - generic [ref=f8e2014]:
+              - generic [ref=f8e2015]: Senegal
+              - generic [ref=f8e2016]: Gluten-free
+            - heading "Dakar Lemon Yassa" [level=3] [ref=f8e2017]
+            - paragraph [ref=f8e2018]: Charred chicken folded into silky caramelized onions, mustard, lemon, and green olives.
+            - generic [ref=f8e2019]:
+              - strong [ref=f8e2020]: $18.50
+              - button "Add Dakar Lemon Yassa to your table" [ref=f8e2021] [cursor=pointer]:
+                - generic [ref=f8e2022]: Add to table
+                - generic [aria-hidden] [ref=f8e2023]: +
+        - article [ref=f8e2024]:
+          - 'generic "Preparation time: 35 min" [ref=f8e2207]': 35 min
+          - generic [ref=f8e2208]:
+            - generic [ref=f8e2209]:
+              - generic [ref=f8e2210]: Kenya
+              - generic [ref=f8e2211]: Gluten-free
+            - heading "Nairobi Nyama Choma" [level=3] [ref=f8e2212]
+            - paragraph [ref=f8e2213]: Flame-grilled goat with kachumbari, pili pili, lime, and warm ugali wedges.
+            - generic [ref=f8e2214]:
+              - strong [ref=f8e2215]: $21.00
+              - button "Add Nairobi Nyama Choma to your table" [ref=f8e2216] [cursor=pointer]:
+                - generic [ref=f8e2217]: Add to table
+                - generic [aria-hidden] [ref=f8e2218]: +
+        - article [ref=f8e2219]:
+          - 'generic "Preparation time: 22 min" [ref=f8e2649]': 22 min
+          - generic [ref=f8e2650]:
+            - generic [ref=f8e2651]:
+              - generic [ref=f8e2652]: Ethiopia
+              - generic [ref=f8e2653]: Vegan
+            - heading "Berbere Misir Wot" [level=3] [ref=f8e2654]
+            - paragraph [ref=f8e2655]: Velvety red lentils simmered with berbere and aromatics, served with tangy injera.
+            - generic [ref=f8e2656]:
+              - strong [ref=f8e2657]: $14.50
+              - button "Add Berbere Misir Wot to your table" [ref=f8e2658] [cursor=pointer]:
+                - generic [ref=f8e2659]: Add to table
+                - generic [aria-hidden] [ref=f8e2660]: +
+        - article [ref=f8e2661]:
+          - 'generic "Preparation time: 24 min" [ref=f8e3226]': 24 min
+          - generic [ref=f8e3227]:
+            - generic [ref=f8e3228]:
+              - generic [ref=f8e3229]: Tanzania
+              - generic [ref=f8e3230]: Vegan
+            - heading "Zanzibar Spice Pilau" [level=3] [ref=f8e3231]
+            - paragraph [ref=f8e3232]: Fragrant rice jeweled with cashews and raisins, perfumed by clove, cardamom, and cinnamon.
+            - generic [ref=f8e3233]:
+              - strong [ref=f8e3234]: $15.50
+              - button "Add Zanzibar Spice Pilau to your table" [ref=f8e3235] [cursor=pointer]:
+                - generic [ref=f8e3236]: Add to table
+                - generic [aria-hidden] [ref=f8e3237]: +
+        - article [ref=f8e3238]:
+          - 'generic "Preparation time: 18 min" [ref=f8e3776]': 18 min
+          - generic [ref=f8e3777]:
+            - generic [ref=f8e3778]:
+              - generic [ref=f8e3779]: Egypt
+              - generic [ref=f8e3780]: Vegan
+            - heading "Cairo Street Koshari" [level=3] [ref=f8e3781]
+            - paragraph [ref=f8e3782]: Lentils, rice, pasta, and chickpeas crowned with crisp onions and bright tomato dakka.
+            - generic [ref=f8e3783]:
+              - strong [ref=f8e3784]: $13.50
+              - button "Add Cairo Street Koshari to your table" [ref=f8e3785] [cursor=pointer]:
+                - generic [ref=f8e3786]: Add to table
+                - generic [aria-hidden] [ref=f8e3787]: +
+        - article [ref=f8e3788]:
+          - 'generic "Preparation time: 40 min" [ref=f8e4007]': 40 min
+          - generic [ref=f8e4008]:
+            - generic [ref=f8e4009]:
+              - generic [ref=f8e4010]: Morocco
+              - generic [ref=f8e4011]: Gluten-free
+            - heading "Atlas Apricot Tagine" [level=3] [ref=f8e4012]
+            - paragraph [ref=f8e4013]: Slow-braised lamb with apricots, toasted almonds, saffron, and ras el hanout.
+            - generic [ref=f8e4014]:
+              - strong [ref=f8e4015]: $22.00
+              - button "Add Atlas Apricot Tagine to your table" [ref=f8e4016] [cursor=pointer]:
+                - generic [ref=f8e4017]: Add to table
+                - generic [aria-hidden] [ref=f8e4018]: +
+        - article [ref=f8e4019]:
+          - 'generic "Preparation time: 32 min" [ref=f8e4206]': 32 min
+          - generic [ref=f8e4207]:
+            - generic [ref=f8e4208]:
+              - generic [ref=f8e4209]: DR Congo
+              - generic [ref=f8e4210]: Gluten-free
+            - heading "Kinshasa Moambe" [level=3] [ref=f8e4211]
+            - paragraph [ref=f8e4212]: Tender chicken in a lush palm-nut sauce with greens and golden cassava mash.
+            - generic [ref=f8e4213]:
+              - strong [ref=f8e4214]: $19.00
+              - button "Add Kinshasa Moambe to your table" [ref=f8e4215] [cursor=pointer]:
+                - generic [ref=f8e4216]: Add to table
+                - generic [aria-hidden] [ref=f8e4217]: +
+        - article [ref=f8e4218]:
+          - 'generic "Preparation time: 28 min" [ref=f8e4611]': 28 min
+          - generic [ref=f8e4612]:
+            - generic [ref=f8e4613]:
+              - generic [ref=f8e4614]: Cameroon
+              - generic [ref=f8e4615]: Vegetarian
+            - heading "Douala Garden Ndolé" [level=3] [ref=f8e4616]
+            - paragraph [ref=f8e4617]: Bitterleaf and spinach mellowed in a creamy peanut sauce with sweet fried plantain.
+            - generic [ref=f8e4618]:
+              - strong [ref=f8e4619]: $17.00
+              - button "Add Douala Garden Ndolé to your table" [ref=f8e4620] [cursor=pointer]:
+                - generic [ref=f8e4621]: Add to table
+                - generic [aria-hidden] [ref=f8e4622]: +
+        - article [ref=f8e4623]:
+          - 'generic "Preparation time: 30 min" [ref=f8e5099]': 30 min
+          - generic [ref=f8e5100]:
+            - generic [ref=f8e5101]:
+              - generic [ref=f8e5102]: South Africa
+              - generic [ref=f8e5103]: Gluten-free
+            - heading "Cape Malay Bobotie" [level=3] [ref=f8e5104]
+            - paragraph [ref=f8e5105]: Curried beef baked beneath golden savory custard with chutney, raisins, and turmeric rice.
+            - generic [ref=f8e5106]:
+              - strong [ref=f8e5107]: $18.00
+              - button "Add Cape Malay Bobotie to your table" [ref=f8e5108] [cursor=pointer]:
+                - generic [ref=f8e5109]: Add to table
+                - generic [aria-hidden] [ref=f8e5110]: +
+        - article [ref=f8e5111]:
+          - 'generic "Preparation time: 15 min" [ref=f8e5319]': 15 min
+          - generic [ref=f8e5320]:
+            - generic [ref=f8e5321]:
+              - generic [ref=f8e5322]: South Africa
+              - generic [ref=f8e5323]: Vegetarian
+            - heading "Warm Malva Pudding" [level=3] [ref=f8e5324]
+            - paragraph [ref=f8e5325]: Apricot-kissed sponge soaked in buttery cream sauce, with roasted vanilla custard.
+            - generic [ref=f8e5326]:
+              - strong [ref=f8e5327]: $9.50
+              - button "Add Warm Malva Pudding to your table" [ref=f8e5328] [cursor=pointer]:
+                - generic [ref=f8e5329]: Add to table
+                - generic [aria-hidden] [ref=f8e5330]: +
+    - region [ref=f8e5331]:
+      - generic [ref=f8e5332]:
+        - paragraph [ref=f8e5333]: Follow the flavour
+        - heading "Five regions. So much to share." [level=2] [ref=f8e5334]
+        - paragraph [ref=f8e5335]: From the warmth of berbere to a bright squeeze of lemon, find a familiar favourite or begin somewhere new.
+      - generic [ref=f8e5336]:
+        - button "West Africa Smoke, pepper & groundnut 3 dishes" [ref=f8e5337] [cursor=pointer]:
+          - generic [ref=f8e5338]:
+            - generic [ref=f8e5339]: West Africa
+            - text: Smoke, pepper & groundnut
+          - generic [ref=f8e5340]: 3 dishes
+        - button "East Africa Berbere, coconut & cardamom 3 dishes" [ref=f8e5341] [cursor=pointer]:
+          - generic [ref=f8e5342]:
+            - generic [ref=f8e5343]: East Africa
+            - text: Berbere, coconut & cardamom
+          - generic [ref=f8e5344]: 3 dishes
+        - button "North Africa Preserved lemon, cumin & harissa 2 dishes" [ref=f8e5345] [cursor=pointer]:
+          - generic [ref=f8e5346]:
+            - generic [ref=f8e5347]: North Africa
+            - text: Preserved lemon, cumin & harissa
+          - generic [ref=f8e5348]: 2 dishes
+        - button "Central Africa Palm nut, greens & plantain 2 dishes" [ref=f8e5349] [cursor=pointer]:
+          - generic [ref=f8e5350]:
+            - generic [ref=f8e5351]: Central Africa
+            - text: Palm nut, greens & plantain
+          - generic [ref=f8e5352]: 2 dishes
+        - button "Southern Africa Curry, apricot & warming spice 2 dishes" [ref=f8e5353] [cursor=pointer]:
+          - generic [ref=f8e5354]:
+            - generic [ref=f8e5355]: Southern Africa
+            - text: Curry, apricot & warming spice
+          - generic [ref=f8e5356]: 2 dishes
+    - region [ref=f8e5357]:
+      - blockquote [ref=f8e5358]:
+        - text: “Food is howwe remember
+        - emphasis [ref=f8e5359]: where we come from.
+        - text: ”
+      - generic [ref=f8e5360]:
+        - paragraph [ref=f8e5361]: Our kitchen, your table
+        - heading "Recipes carried forward." [level=2] [ref=f8e5362]
+        - paragraph [ref=f8e5363]: "Mama Africa Market began with one question: why should the food we miss be so hard to find?"
+        - paragraph [ref=f8e5364]: We celebrate recipes from across the continent, credit every dish’s roots, and make our own version with care. Real ingredients. Generous portions. No shortcuts on flavour.
+        - link "Find a taste of home" [ref=f8e5365] [cursor=pointer]:
+          - /url: "#menu"
+  - contentinfo [ref=f8e5366]:
+    - link "Mama Africa Market" [ref=f8e5367] [cursor=pointer]:
+      - /url: "#top"
+      - generic [aria-hidden] [ref=f8e5368]: M
+      - generic [ref=f8e5369]:
+        - text: Mama Africa
+        - generic [ref=f8e5370]: Market
+    - paragraph [ref=f8e5371]: Good food travels.Great food brings you home.
+    - navigation "Footer navigation" [ref=f8e5372]:
+      - link "The menu" [ref=f8e5373] [cursor=pointer]:
+        - /url: "#menu"
+      - link "Our kitchen" [ref=f8e5374] [cursor=pointer]:
+        - /url: "#story"
+      - link "The regions" [ref=f8e5375] [cursor=pointer]:
+        - /url: "#regions"
+    - generic [ref=f8e5376]:
+      - generic [ref=f8e5377]: © 2026 Mama Africa Market
+      - generic [ref=f8e5378]: Demo storefront. No payments or real orders.
+  - status

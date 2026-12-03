@@ -1,0 +1,12 @@
+{
+  "name": "mama-africa-market",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check src/app.js && node --check src/store.js && node --check src/products.js",
+    "verify": "npm run check && npm test"
+  }
+}
