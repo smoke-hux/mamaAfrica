@@ -1,0 +1,294 @@
+- generic [active] [ref=e1]:
+  - link "Skip to menu" [ref=e2] [cursor=pointer]:
+    - /url: "#menu"
+  - generic [ref=e3]: Free delivery over $65 • Freshly prepared every morning
+  - banner [ref=e4]:
+    - link "Mama Africa Market home" [ref=e5] [cursor=pointer]:
+      - /url: "#top"
+      - generic [aria-hidden] [ref=e6]: M
+      - generic [ref=e7]: Mama AfricaMarket
+    - navigation "Primary navigation" [ref=e8]:
+      - link "Shop" [ref=e9] [cursor=pointer]:
+        - /url: "#menu"
+      - link "Our kitchen" [ref=e10] [cursor=pointer]:
+        - /url: "#story"
+      - link "Regions" [ref=e11] [cursor=pointer]:
+        - /url: "#regions"
+    - button "Your table 0 items" [ref=e12] [cursor=pointer]:
+      - text: Your table
+      - generic "0 items" [ref=e13]: "0"
+  - main [ref=e14]:
+    - region [ref=e15]:
+      - generic [ref=e16]:
+        - paragraph [ref=e17]: Cooked with memory. Served with joy.
+        - heading "Africa is on the table." [level=1] [ref=e18]: Africa ison the table.
+        - paragraph [ref=e19]: Beloved recipes from Dakar to Durban, made in small batches and ready for your table tonight.
+        - generic [ref=e20]:
+          - link "Taste the menu" [ref=e21] [cursor=pointer]:
+            - /url: "#menu"
+          - button "Start in East Africa →" [ref=e22] [cursor=pointer]
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - term [ref=e25]: "12"
+            - definition [ref=e26]: dishes
+          - generic [ref=e27]:
+            - term [ref=e28]: "10"
+            - definition [ref=e29]: countries
+          - generic [ref=e30]:
+            - term [ref=e31]: "1"
+            - definition [ref=e32]: shared table
+      - img "A richly illustrated table of African dishes" [ref=e33]:
+        - generic [ref=e35]: ❧
+        - generic [ref=e36]: ❧
+        - generic [ref=e37]: 🍚
+        - generic [ref=e40]: 🥘
+        - generic [ref=e42]: 🫘
+        - paragraph [ref=e44]:
+          - text: Tonight's table
+          - strong [ref=e45]: Jollof · Suya · Moin Moin
+    - region "Menu highlights" [ref=e46]:
+      - generic [ref=e47]: JOLLOF RICE ✦ INJERA ✦ TAGINE ✦ BUNNY CHOW ✦ PILAU ✦ SUYA ✦
+    - region [ref=e48]:
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - paragraph [ref=e51]: The market is open
+          - heading "Pick your favourites." [level=2] [ref=e52]
+        - paragraph [ref=e53]: Every dish is cooked in our kitchen, chilled for freshness, and delivered with simple heating instructions.
+      - generic [ref=e54]:
+        - generic [ref=e55]:
+          - generic [ref=e56]: Search dishes
+          - generic [aria-hidden] [ref=e57]: ⌕
+          - searchbox "Search dishes" [ref=e58]
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - text: Region
+            - combobox "Region" [ref=e61]:
+              - option "All" [selected]
+              - option "West Africa"
+              - option "East Africa"
+              - option "North Africa"
+              - option "Central Africa"
+              - option "Southern Africa"
+          - generic [ref=e62]:
+            - text: Diet
+            - combobox "Diet" [ref=e63]:
+              - option "All" [selected]
+              - option "Vegan"
+              - option "Gluten-free"
+              - option "Vegetarian"
+              - option "Halal"
+      - paragraph [ref=e64]: 12 dishes ready for your table
+      - generic [ref=e65]:
+        - article [ref=e66]:
+          - generic [ref=e67]:
+            - img "Illustration of Smoky Party Jollof" [ref=e68]: 🍛
+            - emphasis [ref=e69]: 25 min
+          - generic [ref=e70]:
+            - text: Nigeria · Rice & Grains
+            - generic [ref=e71]:
+              - heading "Smoky Party Jollof" [level=3] [ref=e72]
+              - strong [ref=e73]: $16.50
+            - paragraph [ref=e74]: Fire-kissed tomato rice layered with sweet peppers, thyme, and gentle Scotch bonnet heat.
+            - generic [ref=e75]:
+              - generic "Rated 4.9 out of 5" [ref=e76]: ★ 4.9 · Vegan
+              - button "Add to table" [ref=e77] [cursor=pointer]
+        - article [ref=e78]:
+          - generic [ref=e79]:
+            - img "Illustration of Accra Waakye Bowl" [ref=e80]: 🍚
+            - emphasis [ref=e81]: 20 min
+          - generic [ref=e82]:
+            - text: Ghana · Bowls
+            - generic [ref=e83]:
+              - heading "Accra Waakye Bowl" [level=3] [ref=e84]
+              - strong [ref=e85]: $15.00
+            - paragraph [ref=e86]: Sorghum-tinted rice and beans with shito, plantain, slaw, and a jammy egg.
+            - generic [ref=e87]:
+              - generic "Rated 4.8 out of 5" [ref=e88]: ★ 4.8 · Vegetarian
+              - button "Add to table" [ref=e89] [cursor=pointer]
+        - article [ref=e90]:
+          - generic [ref=e91]:
+            - img "Illustration of Dakar Lemon Yassa" [ref=e92]: 🍋
+            - emphasis [ref=e93]: 30 min
+          - generic [ref=e94]:
+            - text: Senegal · Grills
+            - generic [ref=e95]:
+              - heading "Dakar Lemon Yassa" [level=3] [ref=e96]
+              - strong [ref=e97]: $18.50
+            - paragraph [ref=e98]: Charred chicken folded into silky caramelized onions, mustard, lemon, and green olives.
+            - generic [ref=e99]:
+              - generic "Rated 4.7 out of 5" [ref=e100]: ★ 4.7 · Gluten-free
+              - button "Add to table" [ref=e101] [cursor=pointer]
+        - article [ref=e102]:
+          - generic [ref=e103]:
+            - img "Illustration of Nairobi Nyama Choma" [ref=e104]: 🔥
+            - emphasis [ref=e105]: 35 min
+          - generic [ref=e106]:
+            - text: Kenya · Grills
+            - generic [ref=e107]:
+              - heading "Nairobi Nyama Choma" [level=3] [ref=e108]
+              - strong [ref=e109]: $21.00
+            - paragraph [ref=e110]: Flame-grilled goat with kachumbari, pili pili, lime, and warm ugali wedges.
+            - generic [ref=e111]:
+              - generic "Rated 4.9 out of 5" [ref=e112]: ★ 4.9 · Gluten-free
+              - button "Add to table" [ref=e113] [cursor=pointer]
+        - article [ref=e114]:
+          - generic [ref=e115]:
+            - img "Illustration of Berbere Misir Wot" [ref=e116]: 🫓
+            - emphasis [ref=e117]: 22 min
+          - generic [ref=e118]:
+            - text: Ethiopia · Stews
+            - generic [ref=e119]:
+              - heading "Berbere Misir Wot" [level=3] [ref=e120]
+              - strong [ref=e121]: $14.50
+            - paragraph [ref=e122]: Velvety red lentils simmered with berbere and aromatics, served with tangy injera.
+            - generic [ref=e123]:
+              - generic "Rated 4.8 out of 5" [ref=e124]: ★ 4.8 · Vegan
+              - button "Add to table" [ref=e125] [cursor=pointer]
+        - article [ref=e126]:
+          - generic [ref=e127]:
+            - img "Illustration of Zanzibar Spice Pilau" [ref=e128]: 🌿
+            - emphasis [ref=e129]: 24 min
+          - generic [ref=e130]:
+            - text: Tanzania · Rice & Grains
+            - generic [ref=e131]:
+              - heading "Zanzibar Spice Pilau" [level=3] [ref=e132]
+              - strong [ref=e133]: $15.50
+            - paragraph [ref=e134]: Fragrant rice jeweled with cashews and raisins, perfumed by clove, cardamom, and cinnamon.
+            - generic [ref=e135]:
+              - generic "Rated 4.7 out of 5" [ref=e136]: ★ 4.7 · Vegan
+              - button "Add to table" [ref=e137] [cursor=pointer]
+        - article [ref=e138]:
+          - generic [ref=e139]:
+            - img "Illustration of Cairo Street Koshari" [ref=e140]: 🫘
+            - emphasis [ref=e141]: 18 min
+          - generic [ref=e142]:
+            - text: Egypt · Bowls
+            - generic [ref=e143]:
+              - heading "Cairo Street Koshari" [level=3] [ref=e144]
+              - strong [ref=e145]: $13.50
+            - paragraph [ref=e146]: Lentils, rice, pasta, and chickpeas crowned with crisp onions and bright tomato dakka.
+            - generic [ref=e147]:
+              - generic "Rated 4.6 out of 5" [ref=e148]: ★ 4.6 · Vegan
+              - button "Add to table" [ref=e149] [cursor=pointer]
+        - article [ref=e150]:
+          - generic [ref=e151]:
+            - img "Illustration of Atlas Apricot Tagine" [ref=e152]: 🫕
+            - emphasis [ref=e153]: 40 min
+          - generic [ref=e154]:
+            - text: Morocco · Stews
+            - generic [ref=e155]:
+              - heading "Atlas Apricot Tagine" [level=3] [ref=e156]
+              - strong [ref=e157]: $22.00
+            - paragraph [ref=e158]: Slow-braised lamb with apricots, toasted almonds, saffron, and ras el hanout.
+            - generic [ref=e159]:
+              - generic "Rated 4.9 out of 5" [ref=e160]: ★ 4.9 · Gluten-free
+              - button "Add to table" [ref=e161] [cursor=pointer]
+        - article [ref=e162]:
+          - generic [ref=e163]:
+            - img "Illustration of Kinshasa Moambe" [ref=e164]: 🥘
+            - emphasis [ref=e165]: 32 min
+          - generic [ref=e166]:
+            - text: DR Congo · Stews
+            - generic [ref=e167]:
+              - heading "Kinshasa Moambe" [level=3] [ref=e168]
+              - strong [ref=e169]: $19.00
+            - paragraph [ref=e170]: Tender chicken in a lush palm-nut sauce with greens and golden cassava mash.
+            - generic [ref=e171]:
+              - generic "Rated 4.7 out of 5" [ref=e172]: ★ 4.7 · Gluten-free
+              - button "Add to table" [ref=e173] [cursor=pointer]
+        - article [ref=e174]:
+          - generic [ref=e175]:
+            - img "Illustration of Douala Garden Ndolé" [ref=e176]: 🍃
+            - emphasis [ref=e177]: 28 min
+          - generic [ref=e178]:
+            - text: Cameroon · Greens
+            - generic [ref=e179]:
+              - heading "Douala Garden Ndolé" [level=3] [ref=e180]
+              - strong [ref=e181]: $17.00
+            - paragraph [ref=e182]: Bitterleaf and spinach mellowed in a creamy peanut sauce with sweet fried plantain.
+            - generic [ref=e183]:
+              - generic "Rated 4.6 out of 5" [ref=e184]: ★ 4.6 · Vegetarian
+              - button "Add to table" [ref=e185] [cursor=pointer]
+        - article [ref=e186]:
+          - generic [ref=e187]:
+            - img "Illustration of Cape Malay Bobotie" [ref=e188]: 🥧
+            - emphasis [ref=e189]: 30 min
+          - generic [ref=e190]:
+            - text: South Africa · Bakes
+            - generic [ref=e191]:
+              - heading "Cape Malay Bobotie" [level=3] [ref=e192]
+              - strong [ref=e193]: $18.00
+            - paragraph [ref=e194]: Curried beef baked beneath golden savory custard with chutney, raisins, and turmeric rice.
+            - generic [ref=e195]:
+              - generic "Rated 4.8 out of 5" [ref=e196]: ★ 4.8 · Gluten-free
+              - button "Add to table" [ref=e197] [cursor=pointer]
+        - article [ref=e198]:
+          - generic [ref=e199]:
+            - img "Illustration of Warm Malva Pudding" [ref=e200]: 🍮
+            - emphasis [ref=e201]: 15 min
+          - generic [ref=e202]:
+            - text: South Africa · Sweets
+            - generic [ref=e203]:
+              - heading "Warm Malva Pudding" [level=3] [ref=e204]
+              - strong [ref=e205]: $9.50
+            - paragraph [ref=e206]: Apricot-kissed sponge soaked in buttery cream sauce, with roasted vanilla custard.
+            - generic [ref=e207]:
+              - generic "Rated 4.9 out of 5" [ref=e208]: ★ 4.9 · Vegetarian
+              - button "Add to table" [ref=e209] [cursor=pointer]
+    - region [ref=e210]:
+      - generic [ref=e211]:
+        - paragraph [ref=e212]: Follow the flavour
+        - heading "Five regions. Endless stories." [level=2] [ref=e213]: Five regions.Endless stories.
+      - generic [ref=e214]:
+        - button "01 West Africa smoke · pepper · groundnut" [ref=e215] [cursor=pointer]:
+          - generic [ref=e216]: "01"
+          - generic [ref=e217]: West Africa
+          - emphasis [ref=e218]: smoke · pepper · groundnut
+        - button "02 East Africa berbere · coconut · cardamom" [ref=e219] [cursor=pointer]:
+          - generic [ref=e220]: "02"
+          - generic [ref=e221]: East Africa
+          - emphasis [ref=e222]: berbere · coconut · cardamom
+        - button "03 North Africa preserved lemon · cumin · harissa" [ref=e223] [cursor=pointer]:
+          - generic [ref=e224]: "03"
+          - generic [ref=e225]: North Africa
+          - emphasis [ref=e226]: preserved lemon · cumin · harissa
+        - button "04 Southern Africa maize · curry · chakalaka" [ref=e227] [cursor=pointer]:
+          - generic [ref=e228]: "04"
+          - generic [ref=e229]: Southern Africa
+          - emphasis [ref=e230]: maize · curry · chakalaka
+    - generic [ref=e231]:
+      - generic [ref=e232]:
+        - generic [ref=e233]: “
+        - paragraph [ref=e234]: Food is how we rememberwhere we come from.
+      - generic [ref=e235]:
+        - paragraph [ref=e236]: Our kitchen, your table
+        - heading "Recipes carried forward." [level=2] [ref=e237]
+        - paragraph [ref=e238]: "Mama Africa Market began with one question: why should the food we miss be so hard to find? We work with cooks and recipe keepers from across the continent, credit every dish’s roots, and make our own version with care."
+        - paragraph [ref=e239]: Real ingredients. Generous portions. No shortcuts on flavour.
+        - link "Meet the dishes →" [ref=e240] [cursor=pointer]:
+          - /url: "#menu"
+  - contentinfo [ref=e241]:
+    - generic [ref=e242]:
+      - generic [ref=e243]: M
+      - generic [ref=e244]: Mama AfricaMarket
+    - paragraph [ref=e245]: Good food travels. Great food brings you home.
+    - generic [ref=e246]:
+      - link "Shop" [ref=e247] [cursor=pointer]:
+        - /url: "#menu"
+      - link "Our story" [ref=e248] [cursor=pointer]:
+        - /url: "#story"
+      - link "Contact" [ref=e249] [cursor=pointer]:
+        - /url: mailto:hello@mamaafricamarket.example
+    - generic [ref=e250]: © 2026 Mama Africa Market. Presentation demo.
+  - dialog [aria-hidden] [ref=e251]:
+    - generic [ref=e252]:
+      - generic [ref=e253]:
+        - paragraph [ref=e254]: Your order
+        - heading [level=2] [ref=e255]: Your table
+      - button [ref=e256] [cursor=pointer]: ×
+    - generic [ref=e258]:
+      - text: 🍽️
+      - heading [level=3] [ref=e259]: Your table is waiting.
+      - paragraph [ref=e260]: Add a dish or two and make tonight delicious.
+      - button [ref=e261] [cursor=pointer]: Browse the menu
+  - status [ref=e263]
