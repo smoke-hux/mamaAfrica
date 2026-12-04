@@ -1,12 +1,13 @@
 import test from 'node:test';
+import menu from '../src/products.js';
 import assert from 'node:assert/strict';
-import { addItem, setItemQuantity, sanitizeCart, cartDetails, filterProducts, validateCheckout, money, MAX_ITEM_QUANTITY, CHECKOUT_LIMITS } from '../src/store.js';
+import { addItem, setItemQuantity, sanitizeCart, cartDetails, filterProducts, validateCheckout, money, MAX_ITEM_QUANTITY, CHECKOUT_LIMITS, DELIVERY_AREAS, FREE_DELIVERY_THRESHOLD, normalizeKenyanPhone, createDemoMembership, isMembershipActive, PREMIUM_MINIMUM_ORDER } from '../src/store.js';
 
 const products = [
   { id: 'jollof', name: 'Smoky Jollof', origin: 'Nigeria', region: 'West Africa', category: 'Meal', diets: ['Vegan'], description: 'tomato rice', price: 14 },
   { id: 'tagine', name: 'Lamb Tagine', origin: 'Morocco', region: 'North Africa', category: 'Meal', diets: ['Halal'], description: 'apricot stew', price: 18 }
 ];
-const validCheckout = { name: 'Amina Bello', email: 'amina@example.com', address: '12 Market Street', city: 'Lagos', postal: '10001', payment: 'card' };
+const validCheckout = { name: 'Amina Wanjiku', phone: '0712 345 678', area: 'ruiru', address: 'Sunrise Apartments, B4', landmark: 'Opposite the supermarket', payment: 'mpesa' };
 
 test('cart operations are immutable and quantities are bounded', () => {
   const cart = { jollof: 1 };
@@ -17,18 +18,18 @@ test('cart operations are immutable and quantities are bounded', () => {
 });
 
 test('cart totals include delivery and promo discount', () => {
-  assert.deepEqual(cartDetails({ jollof: 2 }, products), { lines: [{ ...products[0], quantity: 2, lineTotal: 28 }], itemCount: 2, subtotal: 28, discount: 0, delivery: 6.5, total: 34.5 });
-  const promo = cartDetails({ tagine: 4 }, products, 'jambo10');
-  assert.equal(promo.delivery, 0);
+  assert.deepEqual(cartDetails({ jollof: 2 }, products, '', 'cbd'), { lines: [{ ...products[0], quantity: 2, lineTotal: 28 }], itemCount: 2, subtotal: 28, discount: 0, delivery: 100, total: 128 });
+  const promo = cartDetails({ tagine: 4 }, products, 'jambo10', 'ruiru');
+  assert.equal(promo.delivery, 250);
   assert.equal(promo.discount, 7.2);
-  assert.equal(promo.total, 64.8);
+  assert.equal(promo.total, 314.8);
 });
 
 test('delivery threshold and stale product ids are handled safely', () => {
-  const thresholdProduct = [{ ...products[0], price: 65 }];
+  const thresholdProduct = [{ ...products[0], price: FREE_DELIVERY_THRESHOLD }];
   assert.equal(cartDetails({}, products).total, 0);
   assert.equal(cartDetails({ missing: 4 }, products).itemCount, 0);
-  assert.equal(cartDetails({ jollof: 1 }, thresholdProduct).delivery, 0);
+  assert.equal(cartDetails({ jollof: 1 }, thresholdProduct, '', 'cbd').delivery, 0);
 });
 
 test('promo codes are trimmed, case-insensitive, and never stack', () => {
@@ -46,8 +47,8 @@ test('filtering combines search, region, and diet', () => {
 });
 
 test('checkout validation catches missing and malformed data', () => {
-  const errors = validateCheckout({ name: '', email: 'bad', address: '', city: '', postal: '12', payment: '' });
-  assert.deepEqual(Object.keys(errors), ['name', 'email', 'address', 'city', 'postal', 'payment']);
+  const errors = validateCheckout({ name: '', phone: 'bad', area: '', address: '', landmark: '', email: 'bad', payment: '' });
+  assert.deepEqual(Object.keys(errors), ['name', 'phone', 'area', 'address', 'landmark', 'email', 'payment']);
   assert.deepEqual(validateCheckout(validCheckout), {});
 });
 
@@ -110,16 +111,16 @@ test('totals only use bounded integer quantities from the current catalog', () =
 
 test('decimal prices and discounts stay rounded to cents', () => {
   const decimalProducts = [{ ...products[0], price: 0.1 }, { ...products[1], price: 0.2 }];
-  const details = cartDetails({ jollof: 1, tagine: 1 }, decimalProducts, 'JAMBO10');
+  const details = cartDetails({ jollof: 1, tagine: 1 }, decimalProducts, 'JAMBO10', 'cbd');
   assert.equal(details.subtotal, 0.3);
   assert.equal(details.discount, 0.03);
-  assert.equal(details.total, 6.77);
-  const halfCentDiscount = cartDetails({ jollof: 1 }, [{ ...products[0], price: 0.15 }], 'JAMBO10');
+  assert.equal(details.total, 100.27);
+  const halfCentDiscount = cartDetails({ jollof: 1 }, [{ ...products[0], price: 0.15 }], 'JAMBO10', 'cbd');
   assert.equal(halfCentDiscount.discount, 0.02);
-  assert.equal(halfCentDiscount.total, 6.63);
-  const atThreshold = cartDetails({ jollof: 1 }, [{ ...products[0], price: 65 }], 'JAMBO10');
+  assert.equal(halfCentDiscount.total, 100.13);
+  const atThreshold = cartDetails({ jollof: 1 }, [{ ...products[0], price: FREE_DELIVERY_THRESHOLD }], 'JAMBO10', 'cbd');
   assert.equal(atThreshold.delivery, 0);
-  assert.equal(atThreshold.total, 58.5);
+  assert.equal(atThreshold.total, 2250);
 });
 
 test('invalid product data and promo values never produce invalid monetary totals', () => {
@@ -132,8 +133,9 @@ test('invalid product data and promo values never produce invalid monetary total
     assert.equal(cartDetails({ jollof: 2 }, catalog).total, 0);
   }
   for (const promo of [null, 10, [], {}]) assert.equal(cartDetails({ jollof: 1 }, products, promo).discount, 0);
-  assert.equal(money(16.5), '$16.50');
-  assert.equal(money(0), '$0.00');
+  assert.equal(money(16.5), 'KSh 16.5');
+  assert.equal(money(2500), 'KSh 2,500');
+  assert.equal(money(0), 'KSh 0');
 });
 
 test('filters tolerate malformed options and incomplete product metadata', () => {
@@ -146,27 +148,29 @@ test('filters tolerate malformed options and incomplete product metadata', () =>
   assert.deepEqual(filterProducts(products, { region: ' North Africa ', diet: ' Halal ' }), [products[1]]);
 });
 
-test('checkout treats malformed containers and field types as validation errors', () => {
-  const fields = ['name', 'email', 'address', 'city', 'postal', 'payment'];
-  for (const values of [null, undefined, [], '', 42, Object.fromEntries(fields.map((field) => [field, {}]))]) {
+test('checkout rejects malformed required fields and unsupported areas or payment methods', () => {
+  const fields = ['name', 'phone', 'area', 'address', 'landmark', 'payment'];
+  for (const values of [null, undefined, [], '', 42]) {
     assert.deepEqual(Object.keys(validateCheckout(values)), fields);
   }
-  assert.ok(validateCheckout({ ...validCheckout, name: 42 }).name);
-  assert.ok(validateCheckout({ ...validCheckout, postal: 10001 }).postal);
+  for (const field of [...fields, 'email', 'notes']) {
+    assert.ok(validateCheckout({ ...validCheckout, [field]: {} })[field]);
+  }
+  assert.ok(validateCheckout({ ...validCheckout, area: 'mombasa' }).area);
+  assert.ok(validateCheckout({ ...validCheckout, payment: 'card' }).payment);
   assert.ok(validateCheckout({ ...validCheckout, email: 'amina@@example.com' }).email);
   assert.ok(validateCheckout({ ...validCheckout, email: 'amina @example.com' }).email);
 });
 
-test('checkout validates trimmed fields and preserves leading-zero postal codes', () => {
+test('checkout accepts trimmed Kenyan details without an email or postal code', () => {
   const padded = Object.fromEntries(Object.entries(validCheckout).map(([field, value]) => [field, `  ${value}  `]));
   assert.deepEqual(validateCheckout(padded), {});
-  assert.deepEqual(validateCheckout({ ...validCheckout, postal: '00123', payment: 'cash' }), {});
-  assert.ok(validateCheckout({ ...validCheckout, postal: '123456' }).postal);
-  assert.ok(validateCheckout({ ...validCheckout, city: '   ' }).city);
+  assert.deepEqual(validateCheckout({ ...validCheckout, payment: 'cash', email: '' }), {});
+  assert.ok(validateCheckout({ ...validCheckout, landmark: '   ' }).landmark);
 });
 
 test('checkout field limits accept the boundary and reject excessive content', () => {
-  for (const field of ['name', 'address', 'city']) {
+  for (const field of ['name', 'address', 'landmark', 'notes']) {
     const limit = CHECKOUT_LIMITS[field];
     assert.deepEqual(validateCheckout({ ...validCheckout, [field]: ` ${'a'.repeat(limit)} ` }), {});
     assert.ok(validateCheckout({ ...validCheckout, [field]: 'a'.repeat(limit + 1) })[field]);
@@ -175,4 +179,84 @@ test('checkout field limits accept the boundary and reject excessive content', (
   assert.equal(longEmail.length, CHECKOUT_LIMITS.email);
   assert.deepEqual(validateCheckout({ ...validCheckout, email: longEmail }), {});
   assert.ok(validateCheckout({ ...validCheckout, email: `${longEmail}a` }).email);
+});
+
+test('Kenyan mobile normalization accepts 07, 01 and international formats without accepting foreign or malformed numbers', () => {
+  for (const input of ['0712345678', '0712 345 678', '254712345678', '+254 (712) 345-678']) {
+    assert.equal(normalizeKenyanPhone(input), '+254712345678');
+    assert.deepEqual(validateCheckout({ ...validCheckout, phone: input }), {});
+  }
+  for (const input of ['0112345678', '254112345678', '+254112345678']) {
+    assert.equal(normalizeKenyanPhone(input), '+254112345678');
+  }
+  for (const input of ['+255712345678', '071234567', '07123456789', '0201234567', '712345678', '+2540712345678', '0712abc345678', 712345678, null]) {
+    assert.equal(normalizeKenyanPhone(input), '');
+    assert.ok(validateCheckout({ ...validCheckout, phone: input }).phone);
+  }
+});
+
+test('unknown delivery areas remain unquoted, including baskets above the free-delivery threshold', () => {
+  for (const area of ['', 'mombasa', null, {}]) {
+    const totals = cartDetails({ jollof: 1 }, products, '', area);
+    assert.equal(totals.delivery, null);
+    assert.equal(totals.total, 14);
+    assert.equal(cartDetails({ jollof: 1 }, [{ ...products[0], price: 3000 }], '', area).delivery, null);
+  }
+});
+
+test('each listed area charges its own fee and free delivery uses the pre-discount subtotal', () => {
+  for (const area of DELIVERY_AREAS) {
+    assert.equal(cartDetails({ jollof: 1 }, products, '', area.id).delivery, area.fee);
+  }
+  for (const [price, expectedFee] of [[2499.99, 350], [2500, 0], [2500.01, 0]]) {
+    const totals = cartDetails({ jollof: 1 }, [{ ...products[0], price }], 'JAMBO10', 'kitengela');
+    assert.equal(totals.delivery, expectedFee);
+  }
+});
+
+test('local aliases, category, diet and budget filters work together on the Kenyan menu', () => {
+  assert.deepEqual(filterProducts(menu, { query: 'MADONDO' }).map((p) => p.id), ['ke-chapati-beans']);
+  assert.deepEqual(filterProducts(menu, { category: 'Everyday meals', diet: 'Vegetarian', budgetOnly: true }).map((p) => p.id), ['ke-chapati-beans', 'ke-githeri']);
+  assert.equal(filterProducts(menu, { query: 'kuku', category: 'Choma & grills' }).length, 1);
+  assert.equal(filterProducts(menu, { query: 'kuku', diet: 'Vegan' }).length, 0);
+  assert.equal(filterProducts(menu, { category: 'Family sharing' })[0].price, 1600);
+});
+
+test('monthly membership uses calendar months and clamps month-end and leap-year dates', () => {
+  for (const [start, end] of [
+    ['2026-01-31T10:00:00Z', '2026-02-28T10:00:00Z'],
+    ['2028-01-31T10:00:00Z', '2028-02-29T10:00:00Z'],
+    ['2026-01-30T22:00:00Z', '2026-02-27T22:00:00Z'],
+    ['2026-12-04T10:00:00Z', '2027-01-04T10:00:00Z']
+  ]) {
+    const membership = createDemoMembership(Date.parse(start));
+    assert.equal(membership.expiresAt, Date.parse(end));
+    assert.equal(isMembershipActive(membership, Date.parse(start)), true);
+    assert.equal(isMembershipActive(membership, Date.parse(end) - 1), true);
+    assert.equal(isMembershipActive(membership, Date.parse(end)), false);
+  }
+});
+
+test('premium delivery checks membership expiry, area and minimum; it never charges a subscription per order', () => {
+  const now = Date.parse('2026-12-04T12:00:00Z');
+  const membership = createDemoMembership(now);
+  for (const area of DELIVERY_AREAS) {
+    for (const [price, expectedDelivery] of [[599.99, area.fee], [PREMIUM_MINIMUM_ORDER, 0], [601, 0]]) {
+      const totals = cartDetails({ jollof: 1 }, [{ ...products[0], price }], 'JAMBO10', area.id, membership, now);
+      assert.equal(totals.delivery, expectedDelivery);
+      assert.equal(totals.total, Math.round((price - totals.discount + expectedDelivery) * 100) / 100);
+    }
+  }
+  const catalog = [{ ...products[0], price: 600 }];
+  assert.equal(cartDetails({ jollof: 1 }, catalog, '', '', membership, now).delivery, null);
+  assert.equal(cartDetails({ jollof: 1 }, catalog, '', 'ruiru', membership, membership.expiresAt).delivery, 250);
+  assert.equal(cartDetails({ jollof: 1 }, catalog, '', 'ruiru', null, now).delivery, 250);
+  assert.equal(cartDetails({}, catalog, '', 'ruiru', membership, now).total, 0);
+});
+
+test('malformed, future and overlong membership periods never unlock delivery benefits', () => {
+  const now = Date.parse('2026-12-04T12:00:00Z');
+  for (const membership of [null, true, {}, [], { startedAt: 'today', expiresAt: 'tomorrow' }, { startedAt: now, expiresAt: now + 100000 }, createDemoMembership(now + 1000)]) {
+    assert.equal(isMembershipActive(membership, now), false);
+  }
 });

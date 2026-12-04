@@ -1,109 +1,142 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-KE">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mama Africa Market — beloved African dishes, pantry staples, and stories delivered to your door.">
-  <title>Mama Africa Market — A continent of flavour</title>
+  <meta name="theme-color" content="#315b3c">
+  <meta name="description" content="Mama Africa Market — Kenyan favourites for Nairobi and nearby towns. Explore meals in Kenyan shillings and try our local delivery checkout demo.">
+  <title>Mama Africa Market — Nairobi’s everyday favourites</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23315b3c'/%3E%3Ctext x='8' y='29' font-size='27' fill='%23fffaf0'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#menu">Skip to menu</a>
-  <div class="announcement">Free delivery over $65 <span>•</span> Freshly prepared every morning</div>
+  <div class="announcement">Nairobi &amp; its neighbourhoods <span>·</span> Karibu mezani</div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Mama Africa Market home">
       <span class="brand-mark" aria-hidden="true">M</span>
       <span>Mama Africa<br><b>Market</b></span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="#menu">Shop</a><a href="#story">Our kitchen</a><a href="#regions">Regions</a>
+      <a href="#menu">Menu</a><a href="#delivery">Delivery areas</a><a href="#membership">Mama Plus</a><a href="#help">How to order</a>
     </nav>
     <button class="cart-button" id="cart-button" type="button" aria-haspopup="dialog">
-      Your table <span id="cart-count" aria-label="0 items">0</span>
+      My basket <span id="cart-count" aria-label="0 items">0</span>
     </button>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">Cooked with memory. Served with joy.</p>
-        <h1 id="hero-title">Africa is<br>on the table.</h1>
-        <p class="hero-lede">Beloved recipes from Dakar to Durban, made in small batches and ready for your table tonight.</p>
+        <p class="local-intro">From lunch at work to supper at home.</p>
+        <h1 id="hero-title">Chakula<br>cha nyumbani.</h1>
+        <p class="hero-lede">The food you know and love. Pilau, chapo, nyama choma and everyday Kenyan favourites, for Nairobi and the neighbourhoods around it.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#menu">Taste the menu</a>
-          <button class="text-button" type="button" data-region-jump="East Africa">Start in East Africa →</button>
+          <a class="button primary" href="#menu">Browse the menu</a>
+          <button class="text-button" type="button" id="budget-jump">Find meals for KSh 300 or less</button>
         </div>
-        <dl class="hero-facts"><div><dt>12</dt><dd>dishes</dd></div><div><dt>10</dt><dd>countries</dd></div><div><dt>1</dt><dd>shared table</dd></div></dl>
+        <p class="hero-details">Clear portions · Prices in KSh · M-PESA checkout option</p>
       </div>
-      <div class="hero-art" aria-label="A richly illustrated table of African dishes" role="img">
+      <div class="hero-art" aria-label="An illustrated table with rice, stew and beans" role="img">
         <div class="sun"></div><div class="leaf leaf-one">❧</div><div class="leaf leaf-two">❧</div>
-        <div class="plate plate-main"><span>🍚</span><i></i></div>
+        <div class="plate plate-main"><span>🍛</span><i></i></div>
         <div class="plate plate-side"><span>🥘</span></div>
         <div class="bowl"><span>🫘</span></div>
-        <p>Tonight's table<br><strong>Jollof · Suya · Moin Moin</strong></p>
+        <p>A taste of home<br><strong>Pilau · Chapo · Nyama choma</strong></p>
       </div>
     </section>
 
-    <section class="marquee" aria-label="Menu highlights"><div>JOLLOF RICE ✦ INJERA ✦ TAGINE ✦ BUNNY CHOW ✦ PILAU ✦ SUYA ✦</div></section>
+    <section class="delivery-bar" aria-label="Choose your delivery area">
+      <label for="delivery-area">Where are we delivering?<select id="delivery-area" aria-describedby="area-note"><option value="">Choose your area</option></select></label>
+      <p id="area-note" aria-live="polite">Choose an estate or town to see the sample delivery fee.</p>
+    </section>
 
     <section class="menu-section" id="menu" aria-labelledby="menu-title">
       <div class="section-heading">
-        <div><p class="kicker">The market is open</p><h2 id="menu-title">Pick your favourites.</h2></div>
-        <p>Every dish is cooked in our kitchen, chilled for freshness, and delivered with simple heating instructions.</p>
+        <div><h2 id="menu-title">Your everyday favourites.</h2></div>
+        <p>A quick bite, a proper lunch or something to share. Check the portion on each dish before adding it to your basket.</p>
       </div>
+      <p class="demo-note">Demo storefront: proposed Kenyan prices and delivery coverage. No real orders or payments are taken.</p>
       <div class="shop-toolbar">
-        <label class="search-field"><span class="sr-only">Search dishes</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search dish, country, or flavour…"></label>
+        <label class="search-field"><span class="sr-only">Search dishes</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try pilau, chapo or nyama…"></label>
         <div class="selects">
-          <label>Region <select id="region-filter"><option>All</option></select></label>
-          <label>Diet <select id="diet-filter"><option>All</option></select></label>
+          <label for="category-filter">Category<select id="category-filter"><option>All</option></select></label>
+          <label for="diet-filter">Diet<select id="diet-filter"><option>All</option></select></label>
         </div>
       </div>
-      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="menu-meta"><p class="result-count" id="result-count" aria-live="polite"></p><label class="budget-filter"><input type="checkbox" id="budget-filter"> KSh 300 or less</label></div>
       <div class="product-grid" id="product-grid"></div>
-      <div class="empty-results" id="empty-results" hidden><strong>No dishes found.</strong><p>Try another flavour, country, or filter.</p><button class="button secondary" id="clear-filters" type="button">Clear filters</button></div>
+      <div class="empty-results" id="empty-results" hidden><strong>No dishes found.</strong><p>Try another dish or clear your filters.</p><button class="button secondary" id="clear-filters" type="button">Clear filters</button></div>
     </section>
 
-    <section class="regions" id="regions" aria-labelledby="regions-title">
-      <div><p class="kicker">Follow the flavour</p><h2 id="regions-title">Five regions.<br>Endless stories.</h2></div>
-      <div class="region-list">
-        <button type="button" data-region="West Africa"><span>01</span><b>West Africa</b><em>smoke · pepper · groundnut</em></button>
-        <button type="button" data-region="East Africa"><span>02</span><b>East Africa</b><em>berbere · coconut · cardamom</em></button>
-        <button type="button" data-region="North Africa"><span>03</span><b>North Africa</b><em>preserved lemon · cumin · harissa</em></button>
-        <button type="button" data-region="Southern Africa"><span>04</span><b>Southern Africa</b><em>maize · curry · chakalaka</em></button>
+    <section class="delivery-section" id="delivery" aria-labelledby="delivery-title">
+      <div><h2 id="delivery-title">From town<br>to your estate.</h2><p>Select your area above to see its sample fee. Free delivery on food orders of <span id="free-delivery-threshold"></span> or more, before discounts, within the listed areas.</p><p class="coverage-note">Proposed coverage for this demo. Actual availability and delivery times need confirmation before launch.</p></div>
+      <div class="coverage-groups" id="coverage-groups"></div>
+    </section>
+
+    <section class="membership-section" id="membership" aria-labelledby="membership-title">
+      <div><h2 id="membership-title">Make yourself a regular.<br>Mama Plus.</h2><p>Pay once a month. Get free delivery on every qualifying order to any of our listed areas.</p><p>Food is paid for separately. Orders of <strong data-premium-minimum></strong> or more qualify, before discounts. Smaller orders use the usual delivery fee.</p></div>
+      <div class="membership-plan"><h3>Monthly delivery membership</h3><p class="membership-price"><strong data-premium-price></strong> / month</p><p>One calendar month of delivery benefits. No per-order membership charge.</p><p id="membership-status" aria-live="polite"></p><button class="button primary" type="button" data-open-membership>Try Mama Plus in demo</button><button class="text-button" id="cancel-membership" type="button" hidden>End demo membership</button><p class="field-hint">Demo only. No charge or automatic renewal.</p></div>
+    </section>
+
+    <section class="help-section" id="help" aria-labelledby="help-title">
+      <h2 id="help-title">Ordering, made familiar.</h2>
+      <div class="help-grid">
+        <div><h3>Find your favourites</h3><p>Search by the names you use: chapo, madondo, kuku or pilau. Prices are in Kenyan shillings, with portions shown.</p></div>
+        <div><h3>Help the rider find you</h3><p>Choose your area, then add your estate, building, house or office number and a nearby landmark. No postal code needed.</p></div>
+        <div><h3>Choose how to pay</h3><p>Try M-PESA or cash on delivery in the demo checkout. No PIN, payment or phone prompt is requested.</p></div>
       </div>
-    </section>
-
-    <section class="story" id="story">
-      <div class="story-art"><span>“</span><p>Food is how we remember<br>where we come from.</p></div>
-      <div class="story-copy"><p class="kicker">Our kitchen, your table</p><h2>Recipes carried forward.</h2><p>Mama Africa Market began with one question: why should the food we miss be so hard to find? We work with cooks and recipe keepers from across the continent, credit every dish’s roots, and make our own version with care.</p><p>Real ingredients. Generous portions. No shortcuts on flavour.</p><a class="text-link" href="#menu">Meet the dishes →</a></div>
+      <details><summary>My area is not listed. Can I order?</summary><p>This demo only supports the areas in the selector. Delivery outside those areas is not yet available.</p></details>
+      <details><summary>Can I leave delivery instructions?</summary><p>Yes. Use the optional notes field for gate directions, a floor number or instructions such as “call when you reach the gate”.</p></details>
+      <details><summary>Does Mama Plus include the food?</summary><p>No. The monthly membership covers delivery on food orders of <span data-premium-minimum></span> or more within the listed areas. Food is charged on each order. Below the minimum, the usual delivery fee applies. The membership fee is separate and is not added to each food order.</p></details>
+      <details><summary>How does the monthly membership renew?</summary><p>In this demo, activation lasts one calendar month and expires automatically. You can end the demo membership here at any time or activate another month after expiry. No real subscription payment or renewal takes place.</p></details>
     </section>
   </main>
 
-  <footer><div class="brand footer-brand"><span class="brand-mark">M</span><span>Mama Africa<br><b>Market</b></span></div><p>Good food travels. Great food brings you home.</p><div><a href="#menu">Shop</a><a href="#story">Our story</a><a href="mailto:hello@mamaafricamarket.example">Contact</a></div><small>© 2026 Mama Africa Market. Presentation demo.</small></footer>
+  <footer><div class="brand footer-brand"><span class="brand-mark">M</span><span>Mama Africa<br><b>Market</b></span></div><p>Karibu. There’s a place at the table.</p><div><a href="#menu">Menu</a><a href="#delivery">Delivery areas</a><a href="#help">Ordering help</a></div><small>© 2026 Mama Africa Market. Nairobi, Kenya · Demo storefront. Sample prices and delivery coverage.</small></footer>
 
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
-    <div class="drawer-header"><div><p class="kicker">Your order</p><h2 id="cart-title">Your table</h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Close cart">×</button></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="cart-title">My basket</h2><button class="icon-button" id="close-cart" type="button" aria-label="Close basket">×</button></div>
     <div class="cart-body" id="cart-body"></div>
     <div class="cart-footer" id="cart-footer"></div>
   </aside>
 
+  <dialog id="membership-dialog" aria-labelledby="membership-dialog-title">
+    <button class="icon-button dialog-close" type="button" id="close-membership" aria-label="Close membership">×</button>
+    <h2 id="membership-dialog-title">Your month with Mama Plus</h2>
+    <p><strong data-premium-price></strong> for one calendar month. Free delivery on orders of <strong data-premium-minimum></strong> or more, before discounts, in all listed areas.</p>
+    <p>Food is paid for separately on each order. Orders below the minimum pay the normal area fee.</p>
+    <p class="demo-note">This activates a demo membership on this browser. No money is collected and there is no automatic renewal.</p>
+    <button class="button primary" type="button" id="activate-membership">Activate demo membership</button>
+  </dialog>
+
   <dialog id="checkout-dialog" aria-labelledby="checkout-title">
     <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close checkout">×</button>
     <div id="checkout-content">
-      <p class="kicker">Almost yours</p><h2 id="checkout-title">Where should we bring the feast?</h2>
+      <h2 id="checkout-title">Delivery details</h2>
+      <p class="demo-note">Try the checkout. No order is sent and no payment is collected.</p>
       <form id="checkout-form" novalidate>
         <div class="form-grid">
-          <label>Full name<input name="name" autocomplete="name" required><span class="field-error" data-error="name"></span></label>
-          <label>Email address<input name="email" type="email" autocomplete="email" required><span class="field-error" data-error="email"></span></label>
-          <label class="wide">Delivery address<input name="address" autocomplete="street-address" required><span class="field-error" data-error="address"></span></label>
-          <label>City<input name="city" autocomplete="address-level2" required><span class="field-error" data-error="city"></span></label>
-          <label>Postal code<input name="postal" inputmode="numeric" autocomplete="postal-code" maxlength="5" required><span class="field-error" data-error="postal"></span></label>
+          <label>Full name<input name="name" autocomplete="name" maxlength="100" aria-describedby="error-name" required><span class="field-error" id="error-name" data-error="name"></span></label>
+          <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or 0112 345 678" maxlength="30" aria-describedby="phone-help error-phone" required><span class="field-hint" id="phone-help">07…, 01… and +254… formats accepted.</span><span class="field-error" id="error-phone" data-error="phone"></span></label>
+          <label class="wide">Delivery area<select name="area" id="checkout-area" aria-describedby="error-area" required><option value="">Choose your area</option></select><span class="field-error" id="error-area" data-error="area"></span></label>
+          <label class="wide">Estate, building &amp; house / office number<input name="address" autocomplete="street-address" placeholder="e.g. Sunrise Apartments, house B4, Thindigua" maxlength="200" aria-describedby="error-address" required><span class="field-error" id="error-address" data-error="address"></span></label>
+          <label class="wide">Nearby landmark<input name="landmark" placeholder="e.g. opposite the supermarket, blue gate" maxlength="200" aria-describedby="error-landmark" required><span class="field-error" id="error-landmark" data-error="landmark"></span></label>
+          <label class="wide">Email (optional)<input name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="error-email"><span class="field-error" id="error-email" data-error="email"></span></label>
+          <label class="wide">Delivery notes (optional)<textarea name="notes" rows="2" maxlength="400" placeholder="e.g. Call when you reach the gate" aria-describedby="error-notes"></textarea><span class="field-error" id="error-notes" data-error="notes"></span></label>
         </div>
-        <fieldset><legend>Payment for this demo</legend><label><input type="radio" name="payment" value="card"> Card on delivery</label><label><input type="radio" name="payment" value="cash"> Cash on delivery</label><span class="field-error" data-error="payment"></span></fieldset>
-        <div class="checkout-total"><span>Order total</span><strong id="checkout-total"></strong></div>
+        <fieldset aria-describedby="payment-help error-payment"><legend>Payment preference</legend><label><input type="radio" name="payment" value="mpesa" checked> M-PESA</label><label><input type="radio" name="payment" value="cash"> Cash on delivery</label><p class="field-hint" id="payment-help">Demo only: no M-PESA prompt is sent and no money is collected.</p><span class="field-error" id="error-payment" data-error="payment"></span></fieldset>
+        <div id="checkout-summary" class="totals" aria-live="polite"></div>
         <button class="button primary submit-order" type="submit">Place demo order</button>
       </form>
+    </div>
+    <div id="order-success" hidden role="status" tabindex="-1">
+      <h2 id="success-title">Asante! Demo complete.</h2>
+      <p id="success-message"></p>
+      <dl class="order-summary" id="order-summary"></dl>
+      <p>No order has been sent to a kitchen or rider. No payment was collected and no SMS or email was sent.</p>
+      <button class="button primary" type="button" id="finish-order">Back to the menu</button>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

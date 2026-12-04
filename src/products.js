@@ -1,187 +1,79 @@
+// Sample menu and KES prices for the Nairobi storefront. Confirm with the kitchen before launch.
 export const products = [
   {
-    id: 'wa-jollof-rice',
-    name: 'Smoky Party Jollof',
-    origin: 'Nigeria',
-    region: 'West Africa',
-    category: 'Rice & Grains',
-    diets: ['Vegan', 'Gluten-free'],
-    price: 16.5,
-    rating: 4.9,
-    prepTime: '25 min',
-    description: 'Fire-kissed tomato rice layered with sweet peppers, thyme, and gentle Scotch bonnet heat.',
-    gradient: 'linear-gradient(135deg, #c94318 0%, #f2a61f 55%, #702512 100%)',
-    accent: '#f2a61f',
-    emoji: '🍛'
+    id: 'ke-beef-pilau', name: 'Beef pilau & kachumbari', category: 'Everyday meals',
+    price: 450, portion: '1 plate', diets: [], emoji: '🍛', color: '#d9ad61',
+    description: 'Spiced rice with tender beef, served with tomato and onion kachumbari.',
+    keywords: 'wali nyama rice lunch chakula'
   },
   {
-    id: 'wa-waakye-bowl',
-    name: 'Accra Waakye Bowl',
-    origin: 'Ghana',
-    region: 'West Africa',
-    category: 'Bowls',
-    diets: ['Vegetarian', 'Gluten-free'],
-    price: 15,
-    rating: 4.8,
-    prepTime: '20 min',
-    description: 'Sorghum-tinted rice and beans with shito, plantain, slaw, and a jammy egg.',
-    gradient: 'linear-gradient(145deg, #54251d 0%, #ad4f26 48%, #efb536 100%)',
-    accent: '#efb536',
-    emoji: '🍚'
+    id: 'ke-chapati-beans', name: 'Chapati & beans', category: 'Everyday meals',
+    price: 300, portion: '2 chapatis + beans', diets: ['Vegetarian'], emoji: '🫓', color: '#d4b98a',
+    description: 'Two soft chapatis with a generous serving of beans in tomato gravy.',
+    keywords: 'chapo madondo maharagwe lunch budget'
   },
   {
-    id: 'wa-yassa-chicken',
-    name: 'Dakar Lemon Yassa',
-    origin: 'Senegal',
-    region: 'West Africa',
-    category: 'Grills',
-    diets: ['Gluten-free', 'Halal'],
-    price: 18.5,
-    rating: 4.7,
-    prepTime: '30 min',
-    description: 'Charred chicken folded into silky caramelized onions, mustard, lemon, and green olives.',
-    gradient: 'linear-gradient(135deg, #253e2b 0%, #7c9a3e 50%, #e7c954 100%)',
-    accent: '#e7c954',
-    emoji: '🍋'
+    id: 'ke-ugali-beef', name: 'Ugali, beef & sukuma', category: 'Everyday meals',
+    price: 400, portion: '1 plate', diets: [], emoji: '🥘', color: '#a8b28a',
+    description: 'A proper lunch: ugali, slow-cooked beef stew and sukuma wiki.',
+    keywords: 'sima nyama greens kale lunch chakula'
   },
   {
-    id: 'ea-nyama-choma',
-    name: 'Nairobi Nyama Choma',
-    origin: 'Kenya',
-    region: 'East Africa',
-    category: 'Grills',
-    diets: ['Gluten-free', 'Halal'],
-    price: 21,
-    rating: 4.9,
-    prepTime: '35 min',
-    description: 'Flame-grilled goat with kachumbari, pili pili, lime, and warm ugali wedges.',
-    gradient: 'linear-gradient(145deg, #371b13 0%, #8f3e20 50%, #d88b32 100%)',
-    accent: '#d88b32',
-    emoji: '🔥'
+    id: 'ke-githeri', name: 'Githeri special', category: 'Everyday meals',
+    price: 250, portion: '1 bowl', diets: ['Vegan', 'Vegetarian'], emoji: '🫘', color: '#cfa582',
+    description: 'Maize and beans cooked with potatoes, carrots and dhania.',
+    keywords: 'mahindi maharagwe beans budget'
   },
   {
-    id: 'ea-misir-wot',
-    name: 'Berbere Misir Wot',
-    origin: 'Ethiopia',
-    region: 'East Africa',
-    category: 'Stews',
-    diets: ['Vegan', 'Gluten-free'],
-    price: 14.5,
-    rating: 4.8,
-    prepTime: '22 min',
-    description: 'Velvety red lentils simmered with berbere and aromatics, served with tangy injera.',
-    gradient: 'linear-gradient(135deg, #681e1b 0%, #c44c21 52%, #eeae38 100%)',
-    accent: '#eeae38',
-    emoji: '🫓'
+    id: 'ke-mukimo', name: 'Mukimo & beef stew', category: 'Everyday meals',
+    price: 450, portion: '1 plate', diets: [], emoji: '🥬', color: '#a9b891',
+    description: 'Mashed potatoes, greens, peas and maize with a side of beef stew.',
+    keywords: 'irio nyama potatoes lunch'
   },
   {
-    id: 'ea-zanzibar-pilau',
-    name: 'Zanzibar Spice Pilau',
-    origin: 'Tanzania',
-    region: 'East Africa',
-    category: 'Rice & Grains',
-    diets: ['Vegan', 'Gluten-free'],
-    price: 15.5,
-    rating: 4.7,
-    prepTime: '24 min',
-    description: 'Fragrant rice jeweled with cashews and raisins, perfumed by clove, cardamom, and cinnamon.',
-    gradient: 'linear-gradient(140deg, #203b44 0%, #157878 52%, #d7a847 100%)',
-    accent: '#d7a847',
-    emoji: '🌿'
+    id: 'ke-chicken-biryani', name: 'Chicken biryani', category: 'Everyday meals',
+    price: 550, portion: '1 plate', diets: [], emoji: '🍚', color: '#dfbd78',
+    description: 'Coastal-style spiced rice with chicken in a rich tomato and yoghurt sauce.',
+    keywords: 'kuku wali rice coast swahili'
   },
   {
-    id: 'na-koshari',
-    name: 'Cairo Street Koshari',
-    origin: 'Egypt',
-    region: 'North Africa',
-    category: 'Bowls',
-    diets: ['Vegan'],
-    price: 13.5,
-    rating: 4.6,
-    prepTime: '18 min',
-    description: 'Lentils, rice, pasta, and chickpeas crowned with crisp onions and bright tomato dakka.',
-    gradient: 'linear-gradient(135deg, #8b481e 0%, #d39a38 48%, #f0d28a 100%)',
-    accent: '#f0d28a',
-    emoji: '🫘'
+    id: 'ke-nyama-choma', name: 'Nyama choma platter', category: 'Choma & grills',
+    price: 950, portion: '½ kg goat + sides', diets: [], emoji: '🍖', color: '#bf9473',
+    description: 'Grilled goat with ugali, kachumbari and pili pili on the side.',
+    keywords: 'mbuzi roast meat barbeque sharing'
   },
   {
-    id: 'na-lamb-tagine',
-    name: 'Atlas Apricot Tagine',
-    origin: 'Morocco',
-    region: 'North Africa',
-    category: 'Stews',
-    diets: ['Gluten-free', 'Halal'],
-    price: 22,
-    rating: 4.9,
-    prepTime: '40 min',
-    description: 'Slow-braised lamb with apricots, toasted almonds, saffron, and ras el hanout.',
-    gradient: 'linear-gradient(140deg, #4f1730 0%, #a73845 50%, #dc913a 100%)',
-    accent: '#dc913a',
-    emoji: '🫕'
+    id: 'ke-kuku-choma', name: 'Kuku choma & chips', category: 'Choma & grills',
+    price: 600, portion: '¼ chicken + chips', diets: [], emoji: '🍗', color: '#d7aa70',
+    description: 'A quarter grilled chicken with chips and fresh kachumbari.',
+    keywords: 'chicken fries lunch'
   },
   {
-    id: 'ca-poulet-moambe',
-    name: 'Kinshasa Moambe',
-    origin: 'DR Congo',
-    region: 'Central Africa',
-    category: 'Stews',
-    diets: ['Gluten-free'],
-    price: 19,
-    rating: 4.7,
-    prepTime: '32 min',
-    description: 'Tender chicken in a lush palm-nut sauce with greens and golden cassava mash.',
-    gradient: 'linear-gradient(145deg, #2d4123 0%, #7d792b 48%, #d77b2d 100%)',
-    accent: '#d77b2d',
-    emoji: '🥘'
+    id: 'ke-chips-masala', name: 'Chips masala', category: 'Snacks & breakfast',
+    price: 250, portion: '1 portion', diets: ['Vegetarian'], emoji: '🍟', color: '#d2a16c',
+    description: 'Chips tossed in a tangy tomato masala with dhania and a little heat.',
+    keywords: 'fries potatoes snack budget'
   },
   {
-    id: 'ca-ndole',
-    name: 'Douala Garden Ndolé',
-    origin: 'Cameroon',
-    region: 'Central Africa',
-    category: 'Greens',
-    diets: ['Vegetarian', 'Gluten-free'],
-    price: 17,
-    rating: 4.6,
-    prepTime: '28 min',
-    description: 'Bitterleaf and spinach mellowed in a creamy peanut sauce with sweet fried plantain.',
-    gradient: 'linear-gradient(135deg, #173c2b 0%, #3f7e41 55%, #bba944 100%)',
-    accent: '#bba944',
-    emoji: '🍃'
+    id: 'ke-samosas', name: 'Beef samosas', category: 'Snacks & breakfast',
+    price: 150, portion: '3 pieces', diets: [], emoji: '🥟', color: '#dbc694',
+    description: 'Three crisp samosas filled with seasoned minced beef. Lemon on the side.',
+    keywords: 'sambusa nyama snack breakfast budget'
   },
   {
-    id: 'sa-bobotie',
-    name: 'Cape Malay Bobotie',
-    origin: 'South Africa',
-    region: 'Southern Africa',
-    category: 'Bakes',
-    diets: ['Gluten-free'],
-    price: 18,
-    rating: 4.8,
-    prepTime: '30 min',
-    description: 'Curried beef baked beneath golden savory custard with chutney, raisins, and turmeric rice.',
-    gradient: 'linear-gradient(145deg, #39264f 0%, #8a5f54 50%, #e0aa4d 100%)',
-    accent: '#e0aa4d',
-    emoji: '🥧'
+    id: 'ke-chai-mandazi', name: 'Chai & mandazi', category: 'Snacks & breakfast',
+    price: 150, portion: '3 mandazi + 300 ml chai', diets: ['Vegetarian'], emoji: '☕', color: '#c9ad8d',
+    description: 'Three soft mandazi with a cup of Kenyan milk tea. A familiar start to the day.',
+    keywords: 'tea mahamri breakfast kifungua kinywa budget'
   },
   {
-    id: 'sa-malva-pudding',
-    name: 'Warm Malva Pudding',
-    origin: 'South Africa',
-    region: 'Southern Africa',
-    category: 'Sweets',
-    diets: ['Vegetarian'],
-    price: 9.5,
-    rating: 4.9,
-    prepTime: '15 min',
-    description: 'Apricot-kissed sponge soaked in buttery cream sauce, with roasted vanilla custard.',
-    gradient: 'linear-gradient(135deg, #71391f 0%, #c57834 48%, #f1c983 100%)',
-    accent: '#f1c983',
-    emoji: '🍮'
+    id: 'ke-family-pilau', name: 'Family pilau tray', category: 'Family sharing',
+    price: 1600, portion: 'Serves 4', diets: [], emoji: '🍲', color: '#b8b68d',
+    description: 'A sharing tray of beef pilau, kachumbari and four chapatis for the whole table.',
+    keywords: 'wali nyama family office lunch group platter'
   }
 ];
 
-export const REGIONS = ['All', ...new Set(products.map((product) => product.region))];
-export const DIETS = ['All', ...new Set(products.flatMap((product) => product.diets))];
-
+export const CATEGORIES = ['All', ...new Set(products.map((product) => product.category))];
+export const DIETS = ['All', 'Vegetarian', 'Vegan'];
 export default products;
